@@ -1,9 +1,9 @@
 import { sleep } from "../utils/sleep";
 
 const jobs = [
-  { id: 1, role: "Senior Engineer", staff_name: "David" },
-  { id: 2, role: "Junior Developer", staff_name: "John" },
-  { id: 3, role: "Product Manager", staff_name: "Joy" },
+  { id: 1, role: "Senior Engineer", staff_name: "David", durationMs: "5000" },
+  { id: 2, role: "Junior Developer", staff_name: "John", durationMs: "5000" },
+  { id: 3, role: "Product Manager", staff_name: "Joy", durationMs: "6000" },
 ];
 // const newJ
 export async function getJob(id) {
