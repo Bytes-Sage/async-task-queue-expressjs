@@ -1,7 +1,7 @@
 import express from "express";
-import { requestLogger } from "./middleware/requestLogger";
-import { responseTimer } from "./middleware/responseTimer";
-import { getJob, getAllJobs, createJob, updateJobs } from "./data/jobStore";
+import { requestLogger } from "./middleware/requestLogger.js";
+import { responseTimer } from "./middleware/responseTimer.js";
+import { getJob, getAllJobs, createJob, updateJobs } from "./data/jobStore.js";
 
 const app = express();
 const PORT = 3000;
@@ -52,13 +52,13 @@ app.post("/jobs", async (req, res) => {
         error: "durationMs must be positive number",
       });
     }
-    const create = await createJob({ role, staff_name, durationMs });
+    const created = await createJob({ role, staff_name, durationMs });
 
     res.status(201).json(created);
 
     setTimeout(async () => {
-      await updateJob(created.id, { status: "done" });
-      console.log(`[JOB ${create.id}] status flipped to done`);
+      await updateJobs(created.id, { status: "done" });
+      console.log(`[JOB ${created.id}] status flipped to done`);
     }, durationMs);
   } catch (err) {
     console.error(err);
